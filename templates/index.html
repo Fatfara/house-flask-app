@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>House Price Prediction</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        input { margin: 5px; padding: 8px; width: 200px; }
+        button { padding: 8px 12px; }
+    </style>
+</head>
+<body>
+    <h2>🏠 House Price Prediction</h2>
+    <form action="/predict" method="post">
+        <input type="text" name="MedInc" placeholder="Median Income" required><br>
+        <input type="text" name="HouseAge" placeholder="House Age" required><br>
+        <input type="text" name="AveRooms" placeholder="Average Rooms" required><br>
+        <input type="text" name="AveBedrms" placeholder="Average Bedrooms" required><br>
+        <input type="text" name="Population" placeholder="Population" required><br>
+        <input type="text" name="AveOccup" placeholder="Average Occupancy" required><br>
+        <input type="text" name="Latitude" placeholder="Latitude" required><br>
+        <input type="text" name="Longitude" placeholder="Longitude" required><br>
+        <button type="submit">Predict Price</button>
+    </form>
+    {% if prediction %}
+        <h3>Predicted Price: ${{ prediction }}</h3>
+    {% endif %}
+</body>
+</html>
